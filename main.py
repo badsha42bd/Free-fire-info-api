@@ -392,10 +392,18 @@ def extract_login_data(ml_response: bytes) -> dict:
     except Exception:
         pass
 
-    for fields in candidates_parsed:
-        raw_jwt = get_field(fields, 8)
-        if not raw_jwt:
-            continue
+    print("=== JWT EXTRACTION DEBUG ===")
+print("Parsed candidates:", len(candidates_parsed))
+
+for i, fields in enumerate(candidates_parsed):
+    print(f"Candidate {i}: Fields =", list(fields.keys()))
+    print(f"Candidate {i}: Field 8 type =", type(get_field(fields, 8)).__name__)
+    print(f"Candidate {i}: Field 8 length =", len(get_field(fields, 8) or b""))
+
+for fields in candidates_parsed:
+    raw_jwt = get_field(fields, 8)
+    if not raw_jwt:
+        continue
         jwt_str = raw_jwt.decode("utf-8", errors="ignore") if isinstance(raw_jwt, bytes) else str(raw_jwt)
         if jwt_str.count(".") == 2 and len(jwt_str) > 50:
             raw_url = get_field(fields, 10)
