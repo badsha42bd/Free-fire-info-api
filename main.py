@@ -335,13 +335,28 @@ def build_major_login_payload(access_token: str, open_id: str) -> bytes:
     return aes_encrypt(MAIN_KEY, MAIN_IV, pb_encode(p))
 
 
+
 async def major_login(payload: bytes) -> bytes:
     url = "https://loginbp.ppmainecoonghj.com/MajorLogin"
-    headers = {**BASE_HEADERS, "X-GA-SV": str(int(time.time())), "Authorization": "Bearer"}
+    headers = {
+        **BASE_HEADERS,
+        "X-GA-SV": str(int(time.time())),
+        "Authorization": "Bearer"
+    }
+
     r = await _client.post(url, headers=headers, content=payload)
+
+    print("=== MAJOR LOGIN DEBUG ===")
+    print("HTTP Status:", r.status_code)
+    print("Content Length:", len(r.content))
+    print("Content Type:", r.headers.get("content-type"))
+    print("Response Prefix:", repr(r.content[:80]))
+
     if r.status_code not in (200, 201) or not r.content:
         raise RuntimeError(f"MajorLogin HTTP {r.status_code}")
+
     return r.content
+
 
 
 def get_field(fields: dict, n: int):
