@@ -16,10 +16,10 @@ from pydantic import BaseModel
 # ===============================================================
 #  CONFIG
 # ===============================================================
-GUEST_UID = os.getenv("GUEST_UID", "8110209209")
+GUEST_UID = os.getenv("GUEST_UID", "8567984162")
 GUEST_PASSWORD = os.getenv(
     "GUEST_PASSWORD",
-    "1F2D12ADB2E1F383839AC0D90853DB6B5ED9D5BAAD5C2A3FB56BB0B5B72099C4",
+    "7962DF88852686CA4A43E126E53AAFAD2B34093182BA4DBE0EB22E2847E7C222",
 )
 RELEASE_VERSION = os.getenv("RELEASE_VERSION", "OB55")
 DEFAULT_SERVER = os.getenv("DEFAULT_SERVER", "https://clientbp.ppmainecoonghj.com")
